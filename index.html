@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MapRoute - Evitar Zonas</title>
+    <!-- MapLibre GL JS -->
+    <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+    <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+    <!-- Mapbox GL Draw (Works with MapLibre) -->
+    <link href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-draw/v1.4.3/mapbox-gl-draw.css" rel="stylesheet" />
+    <script src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-draw/v1.4.3/mapbox-gl-draw.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="map"></div>
+
+    <div class="ui-panel">
+        <header>
+            <h1>MapRoute</h1>
+            <p>Define zonas a evitar y calcula tu ruta</p>
+        </header>
+
+        <div class="search-section">
+            <div class="input-group">
+                <span class="dot origin"></span>
+                <input type="text" id="origin" placeholder="Origen (ej: MAD, España)" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <span class="dot destination"></span>
+                <input type="text" id="destination" placeholder="Destino (ej: BCN, España)" autocomplete="off">
+            </div>
+            <button id="btn-route" class="primary-btn">Calcular Ruta</button>
+        </div>
+
+        <div class="actions-section">
+            <button id="btn-draw" class="secondary-btn">
+                <span class="icon">⬢</span> Dibujar Zona
+            </button>
+            <button id="btn-locate" class="secondary-btn">
+                <span class="icon">📍</span> Mi Ubicación
+            </button>
+            <button id="btn-clear-zones" class="danger-btn">
+                <span class="icon">🗑</span> Borrar Zonas
+            </button>
+        </div>
+
+        <div class="settings-section">
+            <details>
+                <summary>Configuración (ORS Key)</summary>
+                <div class="settings-content">
+                    <input type="password" id="ors-key" placeholder="Pega tu API Key de ORS aquí">
+                    <p class="small">Consíguela en <a href="https://openrouteservice.org/" target="_blank">openrouteservice.org</a></p>
+                </div>
+            </details>
+        </div>
+
+        <div id="route-info" class="route-info hidden">
+            <div class="divider"></div>
+            <div class="stats">
+                <div class="stat">
+                    <span class="label">Distancia</span>
+                    <span id="dist-val" class="value">0 km</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Tiempo</span>
+                    <span id="time-val" class="value">0 min</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
